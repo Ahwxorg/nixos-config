@@ -4,6 +4,7 @@
   inputs = {
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nur.url = "github:nix-community/NUR";
     nixos-hardware.url = "github:nixos/nixos-hardware";
     nixvim.url = "github:ahwxorg/nixvim-config";
@@ -36,6 +37,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-unstable,
       nix-darwin,
       ...
     }@inputs:
@@ -46,7 +48,11 @@
       pkgs = import nixpkgs {
         inherit system;
       };
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+      };
       lib = nixpkgs.lib;
+      lib-unstable = nixpkgs-unstable.lib;
     in
     {
       overlays.default = overlays.addition;
