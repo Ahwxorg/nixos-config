@@ -48,10 +48,11 @@
       pkgs = import nixpkgs {
         inherit system;
       };
-      pkgs-unstable = import nixpkgs-unstable {
+      lib = nixpkgs.lib;
+
+      nixpkgs-unstable = import nixpkgs-unstable {
         inherit system;
       };
-      lib = nixpkgs.lib;
       lib-unstable = nixpkgs-unstable.lib;
     in
     {
