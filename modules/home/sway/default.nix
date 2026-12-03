@@ -87,12 +87,15 @@ in
         size = 11.0;
       };
       bars = [ ];
-      # input = {
-      # "type:keyboard" = {
-      # "*" = {
-      # xkb_options = "caps:ctrl_modifier";
-      # };
-      # };
+      input = {
+        "type:keyboard" = {
+          # xkb_options = "caps:ctrl_modifier";
+          xkb_layout = "us";
+          xkb_options = "compose:ralt";
+          repeat_delay = "300";
+          repeat_rate = "60";
+        };
+      };
       modifier = mod;
       keybindings = lib.attrsets.mergeAttrsList [
         (lib.attrsets.mergeAttrsList (
