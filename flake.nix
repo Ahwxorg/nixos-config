@@ -2,8 +2,9 @@
   description = "liv's Nix configuration";
 
   inputs = {
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nur.url = "github:nix-community/NUR";
     nixos-hardware.url = "github:nixos/nixos-hardware";
     nixvim.url = "github:ahwxorg/nixvim-config";
@@ -26,7 +27,7 @@
     homebrew-core.flake = false;
     homebrew-cask.url = "github:homebrew/homebrew-cask";
     homebrew-cask.flake = false;
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     skhd-zig.url = "github:sebb3/skhd-zig.nix";
@@ -36,33 +37,24 @@
     {
       self,
       nixpkgs,
+      nixpkgs-unstable,
       nix-darwin,
       ...
     }@inputs:
     let
       overlays = import ./overlays/default.nix;
       username = "liv";
+      lib = nixpkgs.lib;
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
       };
-      lib = nixpkgs.lib;
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+      };
     in
     {
       overlays.default = overlays.addition;
-      darwinConfigurations = {
-        "azalea" = nix-darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
-          modules = [
-            (import ./hosts/azalea)
-          ];
-          specialArgs = {
-            host = "sakura";
-            system = "aarch64-darwin";
-            inherit self inputs username;
-          };
-        };
-      };
       nixosConfigurations = {
         sakura = nixpkgs.lib.nixosSystem {
           inherit system;
@@ -73,7 +65,12 @@
             host = "sakura";
             system = "x86_64-linux";
             battery = "BAT1";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         yoshino = nixpkgs.lib.nixosSystem {
@@ -85,7 +82,12 @@
             host = "yoshino";
             system = "x86_64-linux";
             battery = "";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         ichiyo = nixpkgs.lib.nixosSystem {
@@ -97,7 +99,12 @@
             host = "ichiyo";
             system = "x86_64-linux";
             battery = "BAT1";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         lily = nixpkgs.lib.nixosSystem {
@@ -109,7 +116,12 @@
             host = "lily";
             system = "x86_64-linux";
             battery = "";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         zinnia = nixpkgs.lib.nixosSystem {
@@ -121,7 +133,12 @@
             host = "zinnia";
             system = "x86_64-linux";
             battery = "BAT0";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         posy = nixpkgs.lib.nixosSystem {
@@ -133,7 +150,12 @@
             host = "posy";
             system = "aarch64-linux";
             battery = "";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         iris = nixpkgs.lib.nixosSystem {
@@ -145,7 +167,12 @@
             host = "iris";
             system = "x86_64-linux";
             battery = "";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         imilia = nixpkgs.lib.nixosSystem {
@@ -157,7 +184,12 @@
             host = "imilia";
             system = "x86_64-linux";
             battery = "BAT0";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         april = nixpkgs.lib.nixosSystem {
@@ -169,7 +201,12 @@
             host = "april";
             system = "x86_64-linux";
             battery = "BAT0";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         fragile = nixpkgs.lib.nixosSystem {
@@ -181,7 +218,12 @@
             host = "fragile";
             system = "aarch64-linux";
             battery = "macsmc-battery";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         flora = nixpkgs.lib.nixosSystem {
@@ -193,7 +235,12 @@
             host = "flora";
             system = "x86_64-linux";
             battery = "";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         primrose = nixpkgs.lib.nixosSystem {
@@ -205,7 +252,12 @@
             host = "primrose";
             system = "x86_64-linux";
             battery = "BAT0";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
         adaisy = nixpkgs.lib.nixosSystem {
@@ -217,7 +269,12 @@
             host = "adaisy";
             system = "x86_64-linux";
             battery = "BAT0";
-            inherit self inputs username;
+            inherit
+              self
+              inputs
+              username
+              pkgs-unstable
+              ;
           };
         };
       };

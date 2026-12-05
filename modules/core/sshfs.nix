@@ -15,20 +15,21 @@
   services.openssh.knownHosts = {
     "flora" = {
       hostNames = [
-        "flora"
-        "10.13.37.42"
         "liv.town"
         "robotgirl.zip"
+        "flora"
+        "10.13.37.42"
       ];
       publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDpv/jw33/9kzOeeH7qDmGA3tp7HEjCAW1xvqrVKB1UW";
     };
   };
 
   fileSystems."/mnt/flora/home" = {
-    device = "${username}@flora:/spinners/ahwx";
+    device = "${username}@robotgirl.zip:/spinners/ahwx";
     fsType = "fuse.sshfs";
     options = [
       "IdentityFile=/home/${username}/.ssh/id_ed25519"
+      "Port=9123"
       "allow_other"
       "default_permissions"
       "uid=1000"
@@ -42,7 +43,6 @@
       "x-systemd.mount-timeout=15"
       "x-systemd.pull-on-path-updates"
       "x-systemd.makefs"
-      "localomount"
     ];
   };
 

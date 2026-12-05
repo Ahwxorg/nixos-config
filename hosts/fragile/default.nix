@@ -1,5 +1,6 @@
 {
   pkgs,
+  # nixpkgs-unstable,
   inputs,
   lib,
   ...
@@ -20,6 +21,9 @@
     ./../../modules/core/displaylink.nix
   ];
 
+  services.hardware.openrgb.enable = true;
+  services.hardware.openrgb.package = pkgs.openrgb-with-all-plugins;
+
   environment = {
     systemPackages = [
       inputs.sable.packages.${pkgs.stdenv.system}.sable-desktop
@@ -33,6 +37,8 @@
       pkgs.thunar
       pkgs.prismlauncher
       pkgs.zfs
+      pkgs.widevine-cdm
+      # nixpkgs-unstable.widevine-cdm
     ];
   };
 
