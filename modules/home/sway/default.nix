@@ -163,7 +163,8 @@ in
           "${mod}+Shift+Return" = "exec --no-startup-id ${pkgs.foot}/bin/footclient --title 'float_foot'";
           "ctrl+Shift+l" =
             "exec ${pkgs.swaylock}/bin/swaylock -i ~/.local/share/bg.png --indicator-idle-visible";
-          "${mod}+Shift+b" = "exec pkill -SIGUSR1 .waybar-wrapped";
+          "${mod}+Shift+b" = "exec waybar-bluetooth toggle";
+          "${mod}+Ctrl+Shift+b" = "exec pkill -SIGUSR1 .waybar-wrapped";
           "${mod}+Shift+v" = "exec cliphist list | bemenu -l 5| cliphist decode | wl-copy";
           "${mod}+Shift+f" = "exec --no-startup-id ${pkgs.firefox}/bin/firefox";
           "${mod}+Shift+c" = "exec --no-startup-id ${pkgs.ungoogled-chromium}/bin/chromium";
