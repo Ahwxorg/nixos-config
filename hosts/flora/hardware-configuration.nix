@@ -14,6 +14,28 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
+  hardware = {
+    graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        vpl-gpu-rt
+        intel-ocl
+      ];
+    };
+    intel-gpu-tools.enable = true;
+  };
+  environment.systemPackages = with pkgs; [
+    nvtopPackages.intel
+    inteltool # provides info about system
+    igsc # graphics system controller firmware update library
+    haskellPackages.intel-powermon
+    intel-compute-runtime
+    intel-graphics-compiler
+  ];
+
+  virtualisation.kvmgt.enable = true; # allow shared intel gpu in VMs
+
   boot.initrd.availableKernelModules = [
     "zfs"
     "ahci"
