@@ -54,8 +54,8 @@ in
     ./../../modules/services/grafana.nix
     ./../../modules/services/jellyfin.nix
     ./../../modules/services/ircd.nix
-    ./../../modules/services/panel-proxy.nix
-    ./../../modules/services/iocaine.nix
+    ./../../modules/services/ollama.nix
+    # ./../../modules/services/iocaine.nix
   ];
 
   boot.loader = {
