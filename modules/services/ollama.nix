@@ -1,10 +1,23 @@
 { pkgs, ... }:
 {
-  services.ollama = {
-    enable = true;
-    # Optional: preload models, see https://ollama.com/library
-    # loadModels = [ "llama3.2:3b" "deepseek-r1:1.5b"];
-    package = pkgs.ollama-rocm; # nope, 5700XT is too old for this
+  services = {
+    ollama = {
+      enable = true;
+      package = pkgs.ollama-vulkan;
+    };
+    open-webui = {
+      enable = true;
+      port = 11111;
+    };
+    nginx.virtualHosts."robot.liv.town" = {
+      forceSSL = true;
+      sslCertificate = "/var/lib/acme/liv.town/cert.pem";
+      sslCertificateKey = "/var/lib/acme/liv.town/key.pem";
+      locations."/" = {
+        # proxyPass = "http://unix:${toString config.services.anubis.instances.librey.settings.BIND}";
+        proxyPass = "http://localhost:11111";
+        proxyWebsockets = true;
+      };
+    };
   };
-  services.open-webui.enable = false;
 }
