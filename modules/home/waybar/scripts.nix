@@ -93,61 +93,63 @@
     "/home/${username}/.local/bin/waybar-bluetooth" = {
       executable = true;
       text = ''
-        #!/usr/bin/env zsh
+                #!/usr/bin/env zsh
 
-        typeset -A known=(
-          'ch700n' '38:18:4C:D1:AE:48'
-          'airpods' '2C:18:09:EF:BD:11'
-          'headphones' '38:18:4C:D4:B7:B4'
-          'trackpad' '38:18:4C:D4:B7:B4'
-          'cold fuse' '39:16:59:C9:60:4F'
-          'mouse' 'DB:09:5E:44:20:18'
-        )
+                typeset -A known=(
+                  'airpods pro' '2C:18:09:EF:BD:11'
+                  'wh-1000xm3'  '38:18:4C:D4:B7:B4'
+        	  'aerox 5 wl'  '1C:FB:B4:4B:9A:28'
+                  'ergo m575s'  'DB:09:5E:44:20:18'
+        	  'hhkb'        'D5:7A:B9:0F:0C:15'
+                  'ch700n'      '38:18:4C:D1:AE:48'
+                  'trackpad'    '38:18:4C:D4:B7:B4'
+                  'cold fuse'   '39:16:59:C9:60:4F'
+                )
 
-        function get_addr_or_fail () {
-          if [ "$known[$1]" = "" ]
-          then
-            printf 'No device specified\n'
-            exit 1 
-          fi
-          printf "$known[$1]"
-        }
+                function get_addr_or_fail () {
+                  if [ "$known[$1]" = "" ]
+                  then
+                    printf 'No device specified\n'
+                    exit 1 
+                  fi
+                  printf "$known[$1]"
+                }
 
-        case "$1" in
-          "list")
-            for k v ("''${(@kv)known}") printf "$k\n"
-            ;;
-          "toggle")
-            device=""
-            tmp="$2"
-            if [ "$tmp" = "" ] 
-            then
-              tmp=$($0 list | bemenu --ignorecase)
-            fi
-            device=$(get_addr_or_fail "$tmp")
-            is_connected=$(bluetoothctl info $device | grep -i 'connected: yes')
-            if [ "$is_connected" != "" ]
-            then
-              bluetoothctl disconnect $device
-            else
-              bluetoothctl connect $device
-            fi
-            ;;
-          "status")
-            device=$(get_addr_or_fail "$2")
-            is_connected=$(bluetoothctl info $device | grep -i 'connected: yes')
-            if [ "$is_connected" != "" ]
-            then
-              echo "{\"text\": \"Connected\", \"class\": \"custom-btdevice\", \"alt\": \"connected\" }"
-            else 
-              echo "{\"text\": \"Disconnected\", \"class\": \"custom-btdevice\", \"alt\": \"disconnected\" }"
-            fi
-            ;;
-          *)
-            printf "$0 list|toggle <device>|status <device>\n"
-            exit 1
-            ;;
-        esac
+                case "$1" in
+                  "list")
+                    for k v ("''${(@kv)known}") printf "$k\n"
+                    ;;
+                  "toggle")
+                    device=""
+                    tmp="$2"
+                    if [ "$tmp" = "" ] 
+                    then
+                      tmp=$($0 list | bemenu --ignorecase)
+                    fi
+                    device=$(get_addr_or_fail "$tmp")
+                    is_connected=$(bluetoothctl info $device | grep -i 'connected: yes')
+                    if [ "$is_connected" != "" ]
+                    then
+                      bluetoothctl disconnect $device
+                    else
+                      bluetoothctl connect $device
+                    fi
+                    ;;
+                  "status")
+                    device=$(get_addr_or_fail "$2")
+                    is_connected=$(bluetoothctl info $device | grep -i 'connected: yes')
+                    if [ "$is_connected" != "" ]
+                    then
+                      echo "{\"text\": \"Connected\", \"class\": \"custom-btdevice\", \"alt\": \"connected\" }"
+                    else 
+                      echo "{\"text\": \"Disconnected\", \"class\": \"custom-btdevice\", \"alt\": \"disconnected\" }"
+                    fi
+                    ;;
+                  *)
+                    printf "$0 list|toggle <device>|status <device>\n"
+                    exit 1
+                    ;;
+                esac
       '';
       # "/home/${username}/.local/bin/waybar-cpu" = {
       #   executable = true;
