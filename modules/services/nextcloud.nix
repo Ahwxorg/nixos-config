@@ -22,8 +22,8 @@
         ;
     };
     config = {
-      adminuser = "root";
-      adminpassFile = config.sops.secrets.nextcloudPassword.path;
+      # adminuser = "root";
+      # adminpassFile = config.sops.secrets.nextcloudPassword.path; # no longer has effect since 26.11
       dbtype = "sqlite";
     };
     settings = {
