@@ -5,7 +5,7 @@
   ...
 }:
 let
-  lyrics-navidrome = pkgs.stdenv.mkDerivation {
+  nd-lyrics = pkgs.stdenv.mkDerivation {
     pname = "nd-lyrics";
     version = "6.1.3";
 
@@ -54,10 +54,10 @@ in
     group = "music";
     environmentFile = config.sops.secrets.navidromeEnvironment.path;
     plugins = [
-      pkgs.navidromePlugins.listenbrainz-daily-playlist
-      pkgs.navidromePlugins.apple-music
-      lyrics-navidrome
-      musixmatch-navidrome
+      # pkgs.navidromePlugins.listenbrainz-daily-playlist
+      # pkgs.navidromePlugins.apple-music
+      # nd-lyrics
+      # musixmatch-navidrome
     ];
     settings = {
       Address = "127.0.0.1";
