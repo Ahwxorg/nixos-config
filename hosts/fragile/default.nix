@@ -38,9 +38,12 @@
       pkgs.prismlauncher
       pkgs.zfs
       pkgs.widevine-cdm
-      # nixpkgs-unstable.widevine-cdm
     ];
   };
+
+  environment.variables.MOZ_GMP_PATH = [
+    "${pkgs.widevine-cdm}/gmp-widevinecdm/system-installed"
+  ];
 
   services.logind.settings.Login = {
     HandleLidSwitch = lib.mkForce "ignore";
