@@ -65,6 +65,7 @@
           "syncplay" = { };
           "funkwhaleDjangoSecret" = { };
           "desecToken" = { };
+          "servfailEnv" = { };
           "radicaleSecret" = { };
           "tinyauthEnvironment" = {
             restartUnits = [ "tinyauth.service" ];
