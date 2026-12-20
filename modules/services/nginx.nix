@@ -19,7 +19,10 @@
       renewInterval = "daily";
       # server = "https://acme-staging-v02.api.letsencrypt.org/directory";
       # dnsPropagationCheck = false;
-      extraLegoFlags = [ "--dns.propagation-wait=300s" ];
+      extraLegoFlags = [
+        "--dns.propagation.wait"
+        "300s"
+      ];
       dnsProvider = "ns1.desec.io:53";
       postRun = "systemctl restart nginx prosody matrix-synapse";
     };
@@ -42,14 +45,14 @@
         domain = "quack.social";
         extraDomainNames = [ "*.quack.social" ];
         dnsProvider = "desec";
-        environmentFile = config.sops.secrets.desecToken.path;
+        environmentFile = config.sops.secrets.desecToken.path; # https://go-acme.github.io/lego/dns/pdns/
         webroot = null;
       };
       "robotgirl.zip" = {
         domain = "robotgirl.zip";
         extraDomainNames = [ "*.robotgirl.zip" ];
-        dnsProvider = "desec";
-        environmentFile = config.sops.secrets.desecToken.path;
+        dnsProvider = "pdns";
+        environmentFile = config.sops.secrets.servfailEnv.path;
         webroot = null;
       };
     };
