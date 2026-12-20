@@ -1,6 +1,5 @@
 {
   pkgs,
-  # nixpkgs-unstable,
   inputs,
   lib,
   ...
@@ -17,17 +16,14 @@
     ./../../modules/services/ivpn.nix
     # ./../../modules/services/automount.nix
     ./../../modules/services/keyd.nix
-    # ./steam.nix
     ./../../modules/core/displaylink.nix
   ];
-
-  services.hardware.openrgb.enable = true;
-  services.hardware.openrgb.package = pkgs.openrgb-with-all-plugins;
 
   environment = {
     systemPackages = [
       inputs.sable.packages.${pkgs.stdenv.system}.sable-desktop
       # inputs.steam-asahi.packages.${pkgs.stdenv.system}.muvm-steam
+      inputs.nixos-muvm-steam.packages.${pkgs.stdenv.hostPlatform.system}.muvm-steam
       pkgs.asahi-bless
       pkgs.monero-gui
       pkgs.btrfs-progs
@@ -38,6 +34,7 @@
       pkgs.prismlauncher
       pkgs.zfs
       pkgs.widevine-cdm
+      pkgs.vscodium
     ];
   };
 
