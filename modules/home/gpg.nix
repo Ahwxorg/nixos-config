@@ -107,6 +107,14 @@
         };
         trust = 5;
       }
+      {
+        # autumn
+        source = builtins.fetchurl {
+          url = "https://rosebu.sh/autumn.gpg";
+          sha256 = "1w3v5j2v819vyvkd08bhgwznvjx4ygaa31x2vfn80jiik1imx51i";
+        };
+        trust = 5;
+      }
     ];
   };
 }
