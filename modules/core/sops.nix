@@ -20,29 +20,7 @@
     defaultSopsFormat = "yaml";
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt";
     secrets =
-      if (host == "violet") then
-        {
-          "systemMailerPassword" = { };
-          "forgejoWorkerSecret" = { };
-          "minioRootCredentials" = { };
-          "atticdEnvironment" = { };
-          "nextcloudPassword" = { };
-          "gluetunEnvironment" = { };
-          "matrixRegistrationSecret" = {
-            owner = "matrix-synapse";
-          };
-          "matrixWhatsAppBridgeSecret" = {
-            owner = "mautrix-signal";
-          };
-          "matrixSignalBridgeSecret" = {
-            owner = "mautrix-whatsapp";
-          };
-          "smbLoginDetails" = { };
-          "syncplay" = { };
-          "funkwhaleDjangoSecret" = { };
-          "desecToken" = { };
-        }
-      else if (host == "flora") then
+      if (host == "flora") then
         {
           "systemMailerPassword" = { };
           "forgejoWorkerSecret" = { };
@@ -92,6 +70,10 @@
             owner = "grafana";
           };
           "ircPassword" = { };
+          "vaultwardenEnvironment" = {
+            restartUnits = [ "vaultwarden.service" ];
+            owner = "vaultwarden";
+          };
         }
       else if (host == "sakura") then
         {
@@ -99,12 +81,6 @@
           "dandelionSyncthingId" = { };
           "sakuraSyncthingId" = { };
           "homeExternalIPv4" = { };
-        }
-      else if (host == "dandelion") then
-        {
-          "systemMailerPassword" = { };
-          "dandelionSyncthingId" = { };
-          "sakuraSyncthingId" = { };
         }
       else if (host == "fragile") then
         {
