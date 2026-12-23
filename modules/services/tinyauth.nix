@@ -12,11 +12,6 @@
         AUTH_LOGINMAXRETRIES = 3;
         AUTH_LOGINTIMEOUT = 3600;
         SERVER_ADDRESS = "0.0.0.0";
-
-        # app specific
-        # where [NAME] is: "https://[NAME].example.com/"
-        # APPS_[NAME]_OAUTH_GROUPS
-        # APPS_SCROBBLE_OAUTH_GROUPS = "tinyauth_scrobble_user";
       };
     };
 
