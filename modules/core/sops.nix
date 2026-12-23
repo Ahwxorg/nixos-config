@@ -74,6 +74,7 @@
             restartUnits = [ "vaultwarden.service" ];
             owner = "vaultwarden";
           };
+          "nextcloudLdapPassword" = { };
         }
       else if (host == "sakura") then
         {
