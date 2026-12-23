@@ -4,7 +4,7 @@
     lldap = {
       enable = true;
       settings = {
-        http_url = "https://ldap.liv.town";
+        http_url = "https://users.liv.town";
         ldap_base_dn = "dc=livtown,dc=xyz";
         # key_file = config.sops.secrets.lldapPrivateKey.path;
         ldap_host = "127.0.0.1";
@@ -16,7 +16,7 @@
       };
     };
     nginx.virtualHosts = {
-      "ldap.liv.town" = {
+      "users.liv.town" = {
         forceSSL = true;
         sslCertificate = "/var/lib/acme/liv.town/cert.pem";
         sslCertificateKey = "/var/lib/acme/liv.town/key.pem";
